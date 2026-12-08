@@ -45,7 +45,7 @@ jobs:
         uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4  # v5.4.0
         with:
           # renovate: datasource=github-releases depName=jdx/mise extractVersion=^v(?<version>.+)$
-          version: 2026.11.15
+          version: 2026.11.16
           # Deliberately omits npm:renovate (~200MB): the renovate config is
           # validated for real in renovate.yml.
           install_args: lefthook yamllint zizmor aqua:rhysd/actionlint
