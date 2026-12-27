@@ -17,25 +17,37 @@ function __codex_profile_names
     end | sort -u
 end
 
-# Match the contexts where Codex currently accepts --profile. These predicates
-# are defined by Codex's generated Fish completion script.
 function __codex_profile_context
-    functions -q __fish_codex_needs_command; or return 1
-    functions -q __fish_codex_using_subcommand; or return 1
+    functions -q __fish_codex_global_optspecs; or return 1
 
-    # The generated parser cannot recognize an incomplete --profile value, so
-    # use the command list to retain the top-level completion context here.
-    set -l codex_subcommands exec e review login logout mcp plugin mcp-server app-server remote-control app completion update doctor sandbox debug execpolicy apply a resume archive delete unarchive fork cloud exec-server features help
-    if not __fish_seen_subcommand_from $codex_subcommands
-        return 0
+    set -l tokens (commandline -opc)
+    set -e tokens[1]
+    contains -- -- $tokens; and return 1
+
+    # Fish includes the flag when completing its separate value. argparse
+    # needs a value for it, so omit the pending flag before finding the command.
+    if contains -- "$tokens[-1]" -p --profile
+        set -e tokens[-1]
     end
-
-    __fish_codex_using_subcommand exec e
-    and not __fish_seen_subcommand_from resume review help
+    argparse -s (__fish_codex_global_optspecs) -- $tokens 2>/dev/null; or return 1
+    # Match the profile contexts in Codex's generated Fish completions.
+    switch "$argv[1]"
+        case exec e
+            not __fish_seen_subcommand_from resume fork review help
+        case sandbox
+            not __fish_seen_subcommand_from uninstall help
+        case agents tcp-tunnel review login git-credential logout mcp plugin mcp-server \
+            app-server remote-control app completion update doctor debug execpolicy apply a \
+            migrate-rollouts migrate-nfs-db responses-api-proxy cloud exec-server features help
+            return 1
+        case '*'
+            # An unrecognized command word can be the top-level prompt.
+            return 0
+    end
 end
 
 complete -c codex \
-    -n "__codex_profile_context" \
+    -n __codex_profile_context \
     -s p -l profile \
     -r -f \
     -a "(__codex_profile_names)"
