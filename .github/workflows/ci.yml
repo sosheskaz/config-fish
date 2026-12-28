@@ -48,7 +48,7 @@ jobs:
           version: 2026.12.14
           # Deliberately omits npm:renovate (~200MB): the renovate config is
           # validated for real in renovate.yml.
-          install_args: lefthook yamllint zizmor aqua:rhysd/actionlint
+          install_args: uv lefthook yamllint zizmor aqua:rhysd/actionlint aqua:koalaman/shellcheck
           cache: true
 
       # Registered job-wide so findings from every step below annotate the diff.
