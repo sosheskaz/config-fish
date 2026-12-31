@@ -16,7 +16,7 @@ zizmor = "1.33.1"
 
 # renovate declares engines.node "^24"; a node major bump breaks it.
 node = "26.15.1"
-"npm:renovate" = { version = "45.51.0", allow_builds = ["re2"] }
+"npm:renovate" = { version = "45.51.1", allow_builds = ["re2"] }
 
 [tasks."install:hooks"]
 description = "Install git hooks via lefthook"
